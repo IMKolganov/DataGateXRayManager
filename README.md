@@ -50,6 +50,16 @@ points at. Because link files are re-rendered on download (see below), flipping 
 user of that node to the other transport on their next connect. If the xHTTP inbound is missing from the
 rendered config, the entrypoint downgrades the setting to `primary` rather than issuing a dead profile.
 
+### Configuration reported to the dashboard
+
+`GET /api/info` → `config.node` describes how Xray actually runs on the node, and the dashboard shows it on the
+server's General tab (older nodes show "Unknown"). It is read from the rendered `config.json` (so an xHTTP inbound
+that `render-config.sh` skipped or rolled back shows as *requested but not running*) plus env: transport mode
+(plain / tls / reality), xHTTP present/port/path/mode, configured vs effective `XRAY_CLIENT_LINK_TRANSPORT`,
+xray-core version (`XRAY_CORE_VERSION`, exported by `entrypoint.sh`), PROXY protocol, TCP keepalive, online-session
+staleness window, domain/SNI, client flow, DNS identity, blocklist rule count and every client-facing inbound.
+Secrets (Reality private key and short ids, certificate/key paths, client ids) are never included.
+
 ### Link files are re-rendered on download
 
 Apps request the profile on every connect, and `DownloadClientLink` re-renders it from the template captured at
