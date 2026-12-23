@@ -5,13 +5,13 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>DataGateXRayManager</RootNamespace>
-        <Version>1.1.2.34</Version>
-        <AssemblyVersion>1.1.2.34</AssemblyVersion>
-        <FileVersion>1.1.2.34</FileVersion>
+        <Version>1.1.2.35</Version>
+        <AssemblyVersion>1.1.2.35</AssemblyVersion>
+        <FileVersion>1.1.2.35</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DataGateMonitor.SharedModels" Version="1.0.90" />
+        <PackageReference Include="DataGateMonitor.SharedModels" Version="1.0.91" />
     </ItemGroup>
 
     <ItemGroup>
