@@ -40,6 +40,7 @@ public static class PipelineConfiguration
         var environmentName = app.Environment.EnvironmentName;
         app.Logger.LogInformation("Application version: {Version}; Environment: {Env};", version, environmentName);
 
+        app.MapHub<ProxyTrafficFlowHub>("/hubs/proxy-traffic-flow");
         app.MapHub<XRaySignalHub>("/hubs/xray");
         app.MapHub<XRayEventHub>("/hubs/xray-event");
     }
