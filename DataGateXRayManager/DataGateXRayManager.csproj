@@ -5,9 +5,9 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>DataGateXRayManager</RootNamespace>
-        <Version>1.1.2.35</Version>
-        <AssemblyVersion>1.1.2.35</AssemblyVersion>
-        <FileVersion>1.1.2.35</FileVersion>
+        <Version>1.1.2.36</Version>
+        <AssemblyVersion>1.1.2.36</AssemblyVersion>
+        <FileVersion>1.1.2.36</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>

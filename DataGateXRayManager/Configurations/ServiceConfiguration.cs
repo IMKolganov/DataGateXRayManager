@@ -6,6 +6,7 @@ using DataGateXRayManager.Services.Interfaces;
 using DataGateXRayManager.Services.Proxy;
 using DataGateXRayManager.Services.XRayServices;
 using DataGateXRayManager.Services.XRayTelnet;
+using DataGateXRayManager.Services.TrafficFlow;
 
 namespace DataGateXRayManager.Configurations;
 
@@ -76,6 +77,8 @@ public static class ServiceConfiguration
         services.AddSingleton<XRayCoreApiCapabilities>();
         services.AddSingleton<XRayManagementSignalService>();
         services.AddHostedService<XRayAccessLogTailHostedService>();
+        services.AddSingleton<TrafficFlowSubscribers>();
+        services.AddHostedService<TrafficFlowBroadcastService>();
 
         services.ConfigureProxy(config);
 
