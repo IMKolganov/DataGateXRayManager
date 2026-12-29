@@ -17,6 +17,20 @@ public class IndexController(
     IExternalIpAddressService externalIpAddressService)
     : ControllerBase
 {
+    /// <summary>A broken config.json must never break /api/info (the dashboard polls it for the manager version).</summary>
+    private XrayNodeConfigResponse? BuildNodeConfig()
+    {
+        try
+        {
+            return XrayNodeConfigReporter.Build(config);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to build the Xray node config report for /api/info");
+            return null;
+        }
+    }
+
     [HttpGet]
     public async Task<ActionResult<ApiResponse<RootXrayInfoResponse>>> Get(CancellationToken cancellationToken)
     {
@@ -63,7 +77,8 @@ public class IndexController(
                         Port = config["XRayManagement:Port"],
                         InboundTag = config["XRay:InboundTag"]
                     },
-                    BackendBaseUrl = config["Backend:BaseUrl"]
+                    BackendBaseUrl = config["Backend:BaseUrl"],
+                    Node = BuildNodeConfig()
                 }
             };
             return Ok(ApiResponse<RootXrayInfoResponse>.SuccessResponse(response));
